@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肉酒場 八 | NIKU SAKABA HACHI</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #c0392b;
+      --dark-red: #96281b;
+      --gold: #d4a017;
+      --charcoal: #1a1a1a;
+      --dark: #111;
+      --light: #f5f0e8;
+      --white: #fff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+      background: var(--charcoal);
+      color: var(--light);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, rgba(192,57,43,0.25) 0%, transparent 70%),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 2px,
+          rgba(255,255,255,0.02) 2px,
+          rgba(255,255,255,0.02) 4px
+        );
+    }
+
+    .hero-flame {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 180px;
+      background: radial-gradient(ellipse at bottom, rgba(192,57,43,0.6) 0%, rgba(212,160,23,0.3) 40%, transparent 70%);
+      filter: blur(20px);
+      animation: flicker 2.4s ease-in-out infinite;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 0.9; transform: translateX(-50%) scaleX(1); }
+      33% { opacity: 1; transform: translateX(-50%) scaleX(1.05); }
+      66% { opacity: 0.75; transform: translateX(-50%) scaleX(0.95); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--white);
+      text-shadow: 0 0 40px rgba(192,57,43,0.6);
+      letter-spacing: 0.15em;
+    }
+
+    .hero-title span {
+      color: var(--red);
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      letter-spacing: 0.25em;
+      margin-top: 1.2rem;
+      color: rgba(245,240,232,0.7);
+    }
+
+    .hero-tagline {
+      margin-top: 2rem;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: var(--gold);
+      letter-spacing: 0.2em;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: inline-block;
+      padding: 0.9rem 2.8rem;
+      border: 2px solid var(--red);
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.2em;
+      font-size: 0.9rem;
+      transition: background 0.3s, color 0.3s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-cta:hover {
+      background: var(--red);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: rgba(245,240,232,0.4);
+    }
+
+    .scroll-hint::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50% { opacity: 1; transform: scaleY(1); }
+      100% { opacity: 0; transform: scaleY(1); }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section { padding: 6rem 1.5rem; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-body {
+      font-size: 1rem;
+      line-height: 2;
+      color: rgba(245,240,232,0.75);
+      max-width: 560px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: var(--red);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== CONCEPT ===== */
+    .concept {
+      background: #161616;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+      .concept { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .concept-visual {
+      aspect-ratio: 4/5;
+      background:
+        linear-gradient(135deg, rgba(192,57,43,0.15) 0%, transparent 60%),
+        repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(212,160,23,0.05) 30px, rgba(212,160,23,0.05) 31px),
+        #1e1a17;
+      border: 1px solid rgba(212,160,23,0.2);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+    }
+
+    .concept-visual::before {
+      content: '八';
+      font-size: 8rem;
+      color: rgba(192,57,43,0.15);
+      position: absolute;
+      font-weight: 900;
+    }
+
+    .concept-visual .icon { position: relative; z-index: 1; }
+
+    /* ===== MENU ===== */
+    .menu-section {
+      background: var(--charcoal);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2px;
+    }
+
+    .menu-card {
+      background: #1e1a17;
+      padding: 2.5rem 2rem;
+      border-top: 3px solid transparent;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+
+    .menu-card:hover {
+      border-color: var(--red);
+      transform: translateY(-4px);
+    }
+
+    .menu-card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .menu-card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--white);
+    }
+
+    .menu-card-desc {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(245,240,232,0.6);
+    }
+
+    .menu-card-price {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== DRINK ===== */
+    .drink-section {
+      background: #161616;
+      text-align: center;
+    }
+
+    .drink-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .drink-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .drink-tag {
+      padding: 0.6rem 1.4rem;
+      border: 1px solid rgba(212,160,23,0.4);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      transition: background 0.3s;
+    }
+
+    .drink-tag:hover { background: rgba(212,160,23,0.1); }
+
+    /* ===== INFO ===== */
+    .info-section {
+      background: var(--charcoal);
+    }
+
+    .info-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .info-inner { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .info-table tr {
+      border-bottom: 1px solid rgba(245,240,232,0.08);
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 1rem 0;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    .info-table th {
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      width: 35%;
+      font-weight: 400;
+    }
+
+    .info-table td {
+      color: rgba(245,240,232,0.8);
+      line-height: 1.7;
+    }
+
+    .map-placeholder {
+      aspect-ratio: 4/3;
+      background: #1e1a17;
+      border: 1px solid rgba(212,160,23,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      color: rgba(245,240,232,0.3);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+    }
+
+    .map-placeholder span { font-size: 2.5rem; }
+
+    /* ===== RESERVATION ===== */
+    .reservation {
+      background: var(--red);
+      text-align: center;
+      padding: 5rem 1.5rem;
+    }
+
+    .reservation h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .reservation p {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+    }
+
+    .reservation-tel {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      display: block;
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+    }
+
+    .reservation-tel:hover { opacity: 0.85; }
+
+    .reservation-hours {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 0.2em;
+    }
+
+    .btn-white {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 1rem 3rem;
+      background: var(--white);
+      color: var(--red);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      font-size: 0.9rem;
+      transition: opacity 0.3s;
+    }
+
+    .btn-white:hover { opacity: 0.88; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--dark);
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    .footer-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      color: rgba(245,240,232,0.3);
+      margin-bottom: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: rgba(245,240,232,0.4);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--light); }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: rgba(245,240,232,0.2);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(17,17,17,0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(192,57,43,0.2);
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: rgba(245,240,232,0.6);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo"><span>肉</span>酒場 八</a>
+    <ul class="nav-links">
+      <li><a href="#concept">コンセプト</a></li>
+      <li><a href="#menu">メニュー</a></li>
+      <li><a href="#info">店舗情報</a></li>
+      <li><a href="#reservation">ご予約</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-flame"></div>
+    <p class="hero-eyebrow">NIKU SAKABA HACHI</p>
+    <h1 class="hero-title">肉酒場 <span>八</span></h1>
+    <p class="hero-sub">炭火と肉と、うまい酒。</p>
+    <p class="hero-tagline">&#8212; 極上の一皿が、今夜を彩る &#8212;</p>
+    <a href="#reservation" class="hero-cta">ご予約はこちら</a>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <!-- CONCEPT -->
+  <section id="concept" style="background:#161616; padding:6rem 1.5rem;">
+    <div class="concept">
+      <div class="concept-visual">
+        <span class="icon">&#x1F969;</span>
+      </div>
+      <div>
+        <p class="section-label">Concept</p>
+        <div class="divider"></div>
+        <h2 class="section-title">炭火で焼く、<br>本物の肉の旨さ。</h2>
+        <p class="section-body">
+          厳選した国産和牛・黒毛和牛を、熟練の職人が炭火でじっくりと焼き上げる。
+          余計なものは加えない。素材そのものが持つ甘み、脂の香り、肉の旨みだけを
+          皿に載せる。肉と酒を愛するすべての人に贈る、大人の隠れ家。
+        </p>
+        <p class="section-body" style="margin-top:1.2rem;">
+          店名「八」は、末広がりの縁起と、八方に広がる肉の旨みを表しています。
+          一人で、仲間と、大切な人と&#8212;どんな夜もここで。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" style="padding:6rem 1.5rem; background:var(--charcoal);">
+    <div class="menu-section">
+      <div class="menu-header">
+        <p class="section-label">Menu</p>
+        <div class="divider" style="margin:0 auto 1.5rem;"></div>
+        <h2 class="section-title">こだわりの一品</h2>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-card-icon">&#x1F969;</div>
+          <div class="menu-card-title">黒毛和牛 炭火焼き</div>
+          <div class="menu-card-desc">A5ランク黒毛和牛を炭火でレア仕上げ。岩塩と柚子胡椒で。</div>
+          <div class="menu-card-price">¥2,800〜</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">&#x1F356;</div>
+          <div class="menu-card-title">熟成リブロース</div>
+          <div class="menu-card-desc">30日熟成させたリブロースを厚切りで。旨みが凝縮された至高の一枚。</div>
+          <div class="menu-card-price">¥3,600〜</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">&#x1F357;</div>
+          <div class="menu-card-title">八の塩ホルモン</div>
+          <div class="menu-card-desc">新鮮なホルモンを特製塩だれで。コリコリとした食感がクセになる。</div>
+          <div class="menu-card-price">¥980〜</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">&#x1F95A;</div>
+          <div class="menu-card-title">牛タン 厚切り</div>
+          <div class="menu-card-desc">仙台直送の厚切り牛タン。炭火でじっくり焼き上げ、レモンを添えて。</div>
+          <div class="menu-card-price">¥1,480〜</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">&#x1F372;</div>
+          <div class="menu-card-title">肉鍋 八風</div>
+          <div class="menu-card-desc">和牛の旨みたっぷりのスープに、野菜と豆腐を合わせた自慢の鍋。</div>
+          <div class="menu-card-price">¥1,980〜</div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-card-icon">&#x1F35A;</div>
+          <div class="menu-card-title">〆の肉めし</div>
+          <div class="menu-card-desc">炭火で焼いた肉の旨みを吸った炊き込みご飯。至福の〆の一杯。</div>
+          <div class="menu-card-price">¥680〜</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRINK -->
+  <section id="drink" class="drink-section" style="padding:5rem 1.5rem;">
+    <div class="drink-inner">
+      <p class="section-label">Drinks</p>
+      <div class="divider" style="margin:0 auto 1.5rem;"></div>
+      <h2 class="section-title">肉に合う、うまい酒。</h2>
+      <p class="section-body" style="margin:0 auto; text-align:center;">
+        厳選した日本酒・焼酎・ワインを豊富に取り揃え。<br>
+        肉料理に寄り添う一杯を、ソムリエがご提案します。
+      </p>
+      <div class="drink-list">
+        <span class="drink-tag">日本酒 各地銘柄</span>
+        <span class="drink-tag">麦・芋焼酎</span>
+        <span class="drink-tag">赤ワイン各種</span>
+        <span class="drink-tag">クラフトビール</span>
+        <span class="drink-tag">ハイボール</span>
+        <span class="drink-tag">ノンアルカクテル</span>
+        <span class="drink-tag">梅酒・果実酒</span>
+        <span class="drink-tag">スパークリング</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO -->
+  <section id="info" class="info-section">
+    <div class="info-inner">
+      <div>
+        <p class="section-label">Shop Info</p>
+        <div class="divider"></div>
+        <h2 class="section-title">店舗情報</h2>
+        <table class="info-table">
+          <tr>
+            <th>店名</th>
+            <td>肉酒場 八（にくさかば はち）</td>
+          </tr>
+          <tr>
+            <th>住所</th>
+            <td>〒000-0000<br>東京都○○区○○町1-2-3<br>○○ビル B1F</td>
+          </tr>
+          <tr>
+            <th>電話</th>
+            <td>03-0000-0000</td>
+          </tr>
+          <tr>
+            <th>営業時間</th>
+            <td>月〜金　17:00 〜 翌1:00<br>土・日・祝　15:00 〜 翌1:00</td>
+          </tr>
+          <tr>
+            <th>定休日</th>
+            <td>不定休（SNSにてご確認ください）</td>
+          </tr>
+          <tr>
+            <th>座席数</th>
+            <td>40席（カウンター8席・テーブル32席）</td>
+          </tr>
+          <tr>
+            <th>個室</th>
+            <td>完全個室あり（最大12名）</td>
+          </tr>
+          <tr>
+            <th>アクセス</th>
+            <td>○○駅 徒歩3分</td>
+          </tr>
+        </table>
+      </div>
+      <div class="map-placeholder">
+        <span>&#x1F5FA;</span>
+        MAP
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservation" class="reservation">
+    <h2>ご予約・お問い合わせ</h2>
+    <p>お電話またはWEBからお気軽にどうぞ</p>
+    <a href="tel:03-0000-0000" class="reservation-tel">03-0000-0000</a>
+    <p class="reservation-hours">受付時間 / 15:00 〜 23:00</p>
+    <a href="#" class="btn-white">WEB予約はこちら</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo"><span>肉</span>酒場 八</div>
+    <p class="footer-sub">NIKU SAKABA HACHI</p>
+    <div class="footer-links">
+      <a href="#concept">コンセプト</a>
+      <a href="#menu">メニュー</a>
+      <a href="#info">店舗情報</a>
+      <a href="#reservation">ご予約</a>
+      <a href="#">Instagram</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 肉酒場 八 All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
