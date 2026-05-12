@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肉酒場 八 | 絶品餃子と肉料理</title>
+  <meta name="description" content="肉酒場八の自慢の手包み餃子と厳選肉料理。こだわりの一品で贅沢なひとときを。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ナビゲーション -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">
+        <span class="nav-logo-ja">肉酒場</span>
+        <span class="nav-logo-num">八</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#concept">こだわり</a></li>
+        <li><a href="#gyoza">餃子</a></li>
+        <li><a href="#menu">メニュー</a></li>
+        <li><a href="#access">アクセス</a></li>
+        <li><a href="#reserve" class="nav-reserve">ご予約</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- モバイルメニュー -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#concept" class="mobile-link">こだわり</a></li>
+      <li><a href="#gyoza" class="mobile-link">餃子</a></li>
+      <li><a href="#menu" class="mobile-link">メニュー</a></li>
+      <li><a href="#access" class="mobile-link">アクセス</a></li>
+      <li><a href="#reserve" class="mobile-link reserve">ご予約</a></li>
+    </ul>
+  </div>
+
+  <!-- ヒーロー -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-texture"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-sub reveal">— 肉と餃子の酒場 —</p>
+      <h1 class="hero-title reveal delay-1">
+        <span class="hero-title-ja">旨い肉、旨い餃子。</span>
+        <span class="hero-title-ja">一口で、虜になる。</span>
+      </h1>
+      <p class="hero-desc reveal delay-2">
+        厳選された国産肉と、毎日手包みする餃子。<br />
+        八の味で、特別な夜を。
+      </p>
+      <div class="hero-cta reveal delay-3">
+        <a href="#reserve" class="btn-primary">ご予約はこちら</a>
+        <a href="#gyoza" class="btn-secondary">餃子を見る</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+    <!-- 装飾の円 -->
+    <div class="hero-deco deco-1"></div>
+    <div class="hero-deco deco-2"></div>
+  </section>
+
+  <!-- 数字で見る八 -->
+  <section class="numbers">
+    <div class="numbers-inner">
+      <div class="number-item reveal">
+        <span class="number-val">10<small>種類以上</small></span>
+        <span class="number-label">餃子のラインナップ</span>
+      </div>
+      <div class="number-divider"></div>
+      <div class="number-item reveal delay-1">
+        <span class="number-val">毎日<small>手包み</small></span>
+        <span class="number-label">できたての味</span>
+      </div>
+      <div class="number-divider"></div>
+      <div class="number-item reveal delay-2">
+        <span class="number-val">国産<small>100%</small></span>
+        <span class="number-label">厳選素材</span>
+      </div>
+      <div class="number-divider"></div>
+      <div class="number-item reveal delay-3">
+        <span class="number-val">100<small>席以上</small></span>
+        <span class="number-label">宴会・個室あり</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- コンセプト -->
+  <section class="concept" id="concept">
+    <div class="concept-inner">
+      <div class="concept-text reveal">
+        <p class="section-label">CONCEPT</p>
+        <h2 class="section-title">
+          八のこだわり
+        </h2>
+        <p class="concept-lead">
+          「肉酒場 八」は、<br />
+          <strong>肉と餃子</strong>を愛するすべての人へ。
+        </p>
+        <p class="concept-body">
+          毎日丁寧に手包みする餃子は、国産豚の旨みを最大限に引き出したあんが自慢。
+          パリッと焼き上がった皮の中から、肉汁がじゅわりと溢れ出す。
+          一口食べれば、その虜になる。
+        </p>
+        <p class="concept-body">
+          肉料理も妥協なし。厳選した和牛・国産豚をシンプルに、
+          されど丁寧に仕上げます。
+          旨い肉と餃子を、旨い酒と一緒に。
+          それが「八」のスタイルです。
+        </p>
+      </div>
+      <div class="concept-visual reveal delay-1">
+        <div class="visual-card">
+          <div class="visual-card-inner">
+            <div class="visual-icon">🥟</div>
+            <p class="visual-card-text">毎日手包み</p>
+          </div>
+        </div>
+        <div class="visual-card offset">
+          <div class="visual-card-inner">
+            <div class="visual-icon">🥩</div>
+            <p class="visual-card-text">厳選国産肉</p>
+          </div>
+        </div>
+        <div class="visual-card">
+          <div class="visual-card-inner">
+            <div class="visual-icon">🍶</div>
+            <p class="visual-card-text">旨い酒と共に</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 餃子セクション（メイン） -->
+  <section class="gyoza" id="gyoza">
+    <div class="gyoza-header reveal">
+      <p class="section-label light">GYOZA</p>
+      <h2 class="section-title light">八の餃子</h2>
+      <p class="gyoza-sub">毎日手包み。パリッと、じゅわっと。</p>
+    </div>
+
+    <div class="gyoza-grid">
+      <div class="gyoza-card reveal">
+        <div class="gyoza-card-img">
+          <div class="gyoza-img-placeholder">
+            <span>🥟</span>
+          </div>
+          <div class="gyoza-tag">看板メニュー</div>
+        </div>
+        <div class="gyoza-card-body">
+          <h3>八の焼餃子</h3>
+          <p>国産豚と厳選野菜を丁寧に練り合わせたあん。パリパリの皮から溢れる肉汁が絶品。</p>
+          <span class="gyoza-price">¥580<small>（6個）</small></span>
+        </div>
+      </div>
+
+      <div class="gyoza-card reveal delay-1">
+        <div class="gyoza-card-img">
+          <div class="gyoza-img-placeholder">
+            <span>🥟</span>
+          </div>
+          <div class="gyoza-tag new">NEW</div>
+        </div>
+        <div class="gyoza-card-body">
+          <h3>黒胡椒肉汁餃子</h3>
+          <p>粗挽き黒胡椒をたっぷり使った大人の餃子。ビールとの相性は抜群。</p>
+          <span class="gyoza-price">¥620<small>（6個）</small></span>
+        </div>
+      </div>
+
+      <div class="gyoza-card reveal delay-2">
+        <div class="gyoza-card-img">
+          <div class="gyoza-img-placeholder">
+            <span>🥟</span>
+          </div>
+        </div>
+        <div class="gyoza-card-body">
+          <h3>水餃子</h3>
+          <p>ぷるぷるもちもちの皮でやさしく包んだ水餃子。特製ポン酢でどうぞ。</p>
+          <span class="gyoza-price">¥680<small>（6個）</small></span>
+        </div>
+      </div>
+
+      <div class="gyoza-card reveal delay-3">
+        <div class="gyoza-card-img">
+          <div class="gyoza-img-placeholder">
+            <span>🥟</span>
+          </div>
+        </div>
+        <div class="gyoza-card-body">
+          <h3>海老餃子</h3>
+          <p>プリプリの国産海老をたっぷり詰め込んだ贅沢餃子。特別な夜に。</p>
+          <span class="gyoza-price">¥780<small>（6個）</small></span>
+        </div>
+      </div>
+
+      <div class="gyoza-card reveal">
+        <div class="gyoza-card-img">
+          <div class="gyoza-img-placeholder">
+            <span>🥟</span>
+          </div>
+        </div>
+        <div class="gyoza-card-body">
+          <h3>揚げ餃子</h3>
+          <p>カリッと揚げた外皮に、ジューシーなあん。おつまみにも最高の一品。</p>
+          <span class="gyoza-price">¥600<small>（6個）</small></span>
+        </div>
+      </div>
+
+      <div class="gyoza-card reveal delay-1">
+        <div class="gyoza-card-img">
+          <div class="gyoza-img-placeholder">
+            <span>🥟</span>
+          </div>
+        </div>
+        <div class="gyoza-card-body">
+          <h3>にんにくゼロ餃子</h3>
+          <p>翌日も安心。にんにくを使わず、豚肉本来の旨みと生姜の風味で仕上げた餃子。</p>
+          <span class="gyoza-price">¥580<small>（6個）</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gyoza-more reveal">
+      <p>他にも季節の餃子など、常時 <strong>10種類以上</strong> ご用意しています</p>
+      <a href="#reserve" class="btn-primary">今すぐ予約する</a>
+    </div>
+  </section>
+
+  <!-- こだわり3点 -->
+  <section class="features">
+    <div class="features-inner">
+      <div class="feature-item reveal">
+        <div class="feature-number">01</div>
+        <div class="feature-content">
+          <h3>毎日、手包み</h3>
+          <p>餃子は仕込みから全て手作業。機械に頼らない、人の手だからこそ出せる丸みと厚みが八の餃子の証です。開店前に包んだ餃子はその日のうちに。だから毎日来ても飽きない。</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-1">
+        <div class="feature-number">02</div>
+        <div class="feature-content">
+          <h3>国産素材への誇り</h3>
+          <p>豚肉はブランド豚を使用。野菜は季節ごとに産地を厳選し、素材本来の味を活かします。「どこから来た素材か」を大切にすることが、八の料理哲学です。</p>
+        </div>
+      </div>
+      <div class="feature-item reveal delay-2">
+        <div class="feature-number">03</div>
+        <div class="feature-content">
+          <h3>肉と餃子、酒の三位一体</h3>
+          <p>餃子には酒が要る。八では日本酒・焼酎・ビール・ハイボールと、料理に合わせた豊富な酒を揃えています。ペアリングのご提案もお気軽にどうぞ。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- メニュー（肉料理） -->
+  <section class="menu-section" id="menu">
+    <div class="menu-inner">
+      <div class="menu-header reveal">
+        <p class="section-label">MEAT MENU</p>
+        <h2 class="section-title">厳選肉料理</h2>
+        <p class="menu-sub">餃子だけじゃない。八の肉料理も、一度食べたら忘れられない。</p>
+      </div>
+      <div class="menu-grid">
+        <div class="menu-item reveal">
+          <span class="menu-emoji">🥩</span>
+          <div>
+            <h4>国産牛の炙り握り</h4>
+            <p>希少部位を炙り、特製タレで仕上げた絶品の一口サイズ。</p>
+            <span class="menu-price">¥1,280〜</span>
+          </div>
+        </div>
+        <div class="menu-item reveal delay-1">
+          <span class="menu-emoji">🍖</span>
+          <div>
+            <h4>骨付き豚スペアリブ</h4>
+            <p>特製タレで長時間マリネし、じっくり焼き上げた迫力の一皿。</p>
+            <span class="menu-price">¥1,480〜</span>
+          </div>
+        </div>
+        <div class="menu-item reveal delay-2">
+          <span class="menu-emoji">🫕</span>
+          <div>
+            <h4>肉汁たっぷり唐揚げ</h4>
+            <p>国産鶏もも肉を特製醤油ダレで漬け込み、カリッと揚げた大定番。</p>
+            <span class="menu-price">¥780〜</span>
+          </div>
+        </div>
+        <div class="menu-item reveal delay-3">
+          <span class="menu-emoji">🐄</span>
+          <div>
+            <h4>牛タン塩焼き</h4>
+            <p>厚切り牛タンを絶妙な塩加減で。レモンを絞って召し上がれ。</p>
+            <span class="menu-price">¥1,380〜</span>
+          </div>
+        </div>
+        <div class="menu-item reveal">
+          <span class="menu-emoji">🍺</span>
+          <div>
+            <h4>ドリンク各種</h4>
+            <p>生ビール・日本酒・焼酎・ハイボール・サワー・ソフトドリンクなど。</p>
+            <span class="menu-price">¥480〜</span>
+          </div>
+        </div>
+        <div class="menu-item reveal delay-1">
+          <span class="menu-emoji">🍱</span>
+          <div>
+            <h4>宴会コース</h4>
+            <p>餃子食べ放題付きコース（飲み放題オプションあり）。2名様〜承ります。</p>
+            <span class="menu-price">¥3,500〜</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 口コミ / 雰囲気 -->
+  <section class="voice">
+    <div class="voice-inner">
+      <div class="voice-header reveal">
+        <p class="section-label light">VOICE</p>
+        <h2 class="section-title light">お客様の声</h2>
+      </div>
+      <div class="voice-grid">
+        <div class="voice-card reveal">
+          <div class="voice-stars">★★★★★</div>
+          <p class="voice-text">「餃子のパリパリ感と肉汁が最高でした。日本酒との相性も抜群で、つい頼みすぎてしまいました（笑）また絶対来ます！」</p>
+          <span class="voice-name">30代 男性</span>
+        </div>
+        <div class="voice-card reveal delay-1">
+          <div class="voice-stars">★★★★★</div>
+          <p class="voice-text">「会社の飲み会で利用しました。餃子食べ放題コースが最高！10種類以上あって全部試したくなります。スタッフさんも気さくで居心地よかったです。」</p>
+          <span class="voice-name">40代 女性</span>
+        </div>
+        <div class="voice-card reveal delay-2">
+          <div class="voice-stars">★★★★☆</div>
+          <p class="voice-text">「にんにくゼロ餃子があるのが嬉しい。翌日仕事があっても気にせず食べられます。黒胡椒餃子も絶品でした。」</p>
+          <span class="voice-name">20代 女性</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- アクセス -->
+  <section class="access" id="access">
+    <div class="access-inner">
+      <div class="access-info reveal">
+        <p class="section-label">ACCESS</p>
+        <h2 class="section-title">店舗情報</h2>
+        <dl class="info-list">
+          <div class="info-row">
+            <dt>店名</dt>
+            <dd>肉酒場 八（ニクサカバ ハチ）</dd>
+          </div>
+          <div class="info-row">
+            <dt>住所</dt>
+            <dd>
+              〒000-0000<br />
+              ○○県○○市○○町 X-XX-XX<br />
+              <small>※ プレースホルダー。実際の住所に変更してください</small>
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt>TEL</dt>
+            <dd><a href="tel:00-0000-0000">00-0000-0000</a></dd>
+          </div>
+          <div class="info-row">
+            <dt>営業時間</dt>
+            <dd>
+              月〜金 17:00〜翌1:00<br />
+              土・日・祝 16:00〜翌1:00<br />
+              <small>（L.O. フード 翌0:00 / ドリンク 翌0:30）</small>
+            </dd>
+          </div>
+          <div class="info-row">
+            <dt>定休日</dt>
+            <dd>年中無休（年末年始を除く）</dd>
+          </div>
+          <div class="info-row">
+            <dt>席数</dt>
+            <dd>100席（個室あり）</dd>
+          </div>
+          <div class="info-row">
+            <dt>アクセス</dt>
+            <dd>○○線「○○駅」徒歩X分</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="access-map reveal delay-1">
+        <div class="map-placeholder">
+          <div class="map-inner">
+            <span class="map-pin">📍</span>
+            <p>肉酒場 八</p>
+            <p class="map-note">※ Google マップ等を埋め込んでください</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 予約CTA -->
+  <section class="reserve" id="reserve">
+    <div class="reserve-inner reveal">
+      <p class="section-label light">RESERVATION</p>
+      <h2 class="reserve-title">ご予約・お問い合わせ</h2>
+      <p class="reserve-desc">
+        宴会・コース・個室のご相談はお気軽にどうぞ。<br />
+        2名様〜大人数まで承ります。
+      </p>
+      <div class="reserve-buttons">
+        <a href="tel:00-0000-0000" class="btn-reserve-tel">
+          <span class="btn-icon">📞</span>
+          電話で予約
+          <small>00-0000-0000</small>
+        </a>
+        <a href="#" class="btn-reserve-web">
+          <span class="btn-icon">🌐</span>
+          ネットで予約
+          <small>24時間受付</small>
+        </a>
+      </div>
+      <p class="reserve-sns">
+        最新情報は
+        <a href="#">Instagram</a> ・
+        <a href="#">X（旧Twitter）</a>
+        でも発信中
+      </p>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="footer-logo-ja">肉酒場</span>
+        <span class="footer-logo-num">八</span>
+      </div>
+      <div class="footer-links">
+        <a href="#concept">こだわり</a>
+        <a href="#gyoza">餃子</a>
+        <a href="#menu">メニュー</a>
+        <a href="#access">アクセス</a>
+        <a href="#reserve">ご予約</a>
+      </div>
+      <p class="footer-address">〒000-0000 ○○県○○市○○町 X-XX-XX　TEL: 00-0000-0000</p>
+      <p class="footer-copy">&copy; 2026 肉酒場 八. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
