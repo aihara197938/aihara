@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ぎょうにんべん（彳）完全ガイド</title>
+  <style>
+    :root {
+      --primary: #1a1a2e;
+      --accent: #c0392b;
+      --gold: #d4a017;
+      --light: #f9f6f0;
+      --text: #2c2c2c;
+      --muted: #6c6c6c;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: var(--primary);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '彳';
+      position: absolute;
+      font-size: 40vw;
+      color: rgba(255, 255, 255, 0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .hero-radical {
+      font-size: clamp(6rem, 20vw, 14rem);
+      color: var(--gold);
+      line-height: 1;
+      text-shadow: 0 4px 32px rgba(212, 160, 23, 0.4);
+      animation: fadeInDown 1s ease both;
+    }
+
+    .hero-label {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      letter-spacing: 0.4em;
+      margin-top: 1rem;
+      color: rgba(255, 255, 255, 0.8);
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+
+    .hero-sub {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 0.5rem;
+      letter-spacing: 0.2em;
+      animation: fadeInUp 1s ease 0.5s both;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      margin-top: 2.5rem;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.75);
+      line-height: 2;
+      animation: fadeInUp 1s ease 0.7s both;
+    }
+
+    .hero-scroll {
+      margin-top: 3rem;
+      animation: bounce 2s infinite;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    /* ========== SECTION BASE ========== */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--accent);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ========== ABOUT ========== */
+    .about {
+      background: #fff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-char {
+      text-align: center;
+    }
+
+    .about-char .big-char {
+      font-size: 10rem;
+      color: var(--primary);
+      line-height: 1;
+      display: block;
+    }
+
+    .about-char .char-caption {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      letter-spacing: 0.2em;
+    }
+
+    .about-text h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 0.75rem 1rem;
+      border: 1px solid #e0ddd8;
+      text-align: left;
+    }
+
+    .info-table th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: normal;
+      letter-spacing: 0.1em;
+    }
+
+    .info-table tr:nth-child(even) td {
+      background: #f5f2ec;
+    }
+
+    /* ========== MEANING ========== */
+    .meaning {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .meaning .section-title {
+      color: var(--gold);
+    }
+
+    .meaning .section-title::after {
+      background: var(--gold);
+    }
+
+    .meaning-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .meaning-card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .meaning-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .meaning-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .meaning-card h3 {
+      font-size: 1.1rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .meaning-card p {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.7;
+    }
+
+    /* ========== KANJI LIST ========== */
+    .kanji-list {
+      background: var(--light);
+    }
+
+    .kanji-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .kanji-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .kanji-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .kanji-card .kanji {
+      font-size: 3.5rem;
+      color: var(--primary);
+      line-height: 1;
+      display: block;
+    }
+
+    .kanji-card .reading {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+
+    .kanji-card .meaning-jp {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-top: 0.3rem;
+      font-weight: bold;
+    }
+
+    /* ========== STROKE ORDER ========== */
+    .stroke {
+      background: #fff;
+    }
+
+    .stroke-demo {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .stroke-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stroke-box {
+      width: 100px;
+      height: 100px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fafafa;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stroke-box::before,
+    .stroke-box::after {
+      content: '';
+      position: absolute;
+      background: #eee;
+    }
+
+    .stroke-box::before {
+      width: 1px;
+      height: 100%;
+      left: 50%;
+    }
+
+    .stroke-box::after {
+      height: 1px;
+      width: 100%;
+      top: 50%;
+    }
+
+    .stroke-char {
+      font-size: 3.5rem;
+      color: var(--primary);
+      position: relative;
+      z-index: 1;
+    }
+
+    .stroke-num {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stroke-label {
+      font-size: 0.85rem;
+      color: var(--text);
+      text-align: center;
+      max-width: 100px;
+    }
+
+    .stroke-arrows {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .arrow-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .arrow-char {
+      font-size: 5rem;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .arrow-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .arrow-sep {
+      font-size: 1.5rem;
+      color: var(--gold);
+    }
+
+    /* ========== TIPS ========== */
+    .tips {
+      background: var(--light);
+    }
+
+    .tips-list {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .tip-item {
+      background: #fff;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .tip-num {
+      background: var(--accent);
+      color: #fff;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .tip-text h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .tip-text p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 5rem 2rem;
+    }
+
+    .cta h2 {
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.75);
+      max-width: 540px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      letter-spacing: 0.15em;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+      transform: scale(1.03);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: #111;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 640px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-char .big-char {
+        font-size: 7rem;
+      }
+
+      .stroke-demo {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-radical">彳</div>
+    <div class="hero-label">ぎょうにんべん</div>
+    <div class="hero-sub">行人偏 / Gyouninben Radical</div>
+    <p class="hero-desc">
+      漢字の世界に静かに佇む「彳」。<br>
+      この三画の部首は、人が道を歩む姿を象り、<br>
+      多くの漢字に「行く・進む・道」の意味を添えています。
+    </p>
+    <div class="hero-scroll">↓ &nbsp; スクロールして学ぶ &nbsp; ↓</div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about">
+    <div class="container">
+      <h2 class="section-title">ぎょうにんべんとは</h2>
+      <div class="about-grid">
+        <div class="about-char">
+          <span class="big-char">彳</span>
+          <div class="char-caption">部首番号：60</div>
+        </div>
+        <div class="about-text">
+          <h3>三画が語る「道」と「歩み」</h3>
+          <p>
+            「ぎょうにんべん（彳）」は、漢字の左側に付く部首で、
+            「行」の左半分に由来します。人が十字路や道を歩む姿を
+            象形文字として表したものです。
+          </p>
+          <p>
+            「行（ゆく・こう）」を意味する行人偏とも呼ばれ、
+            移動・道・動作・時間の経過などを表す漢字に広く使われています。
+          </p>
+          <table class="info-table">
+            <tr><th>部首名</th><td>ぎょうにんべん（行人偏）</td></tr>
+            <tr><th>部首字</th><td>彳</td></tr>
+            <tr><th>画数</th><td>3画</td></tr>
+            <tr><th>部首番号</th><td>60（康熙字典）</td></tr>
+            <tr><th>由来</th><td>「行」の左半分・十字路を歩く人</td></tr>
+            <tr><th>主な意味</th><td>歩く・道・進む・動作・時間</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MEANING ===== -->
+  <section class="meaning">
+    <div class="container">
+      <h2 class="section-title">ぎょうにんべんが表す意味</h2>
+      <div class="meaning-cards">
+        <div class="meaning-card">
+          <div class="icon">🚶</div>
+          <h3>歩く・進む</h3>
+          <p>人が道を歩み進む動作を表します。「往」「徒」「徐」など、歩行に関わる漢字に現れます。</p>
+        </div>
+        <div class="meaning-card">
+          <div class="icon">🛣️</div>
+          <h3>道・場所</h3>
+          <p>十字路や通り道を象徴します。「街」「衢」など、道や町並みに関わる字に使われます。</p>
+        </div>
+        <div class="meaning-card">
+          <div class="icon">⏳</div>
+          <h3>時間の経過</h3>
+          <p>「待」「後」「徐」など、時間や順序・遅れを表す漢字にも頻出します。</p>
+        </div>
+        <div class="meaning-card">
+          <div class="icon">✨</div>
+          <h3>徳・道徳</h3>
+          <p>「徳」「得」など、内面の道や精神的な積み重ねを表す字にも登場します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KANJI LIST ===== -->
+  <section class="kanji-list">
+    <div class="container">
+      <h2 class="section-title">ぎょうにんべんを持つ代表的な漢字</h2>
+      <div class="kanji-grid">
+
+        <div class="kanji-card">
+          <span class="kanji">待</span>
+          <div class="reading">ま（つ）・タイ</div>
+          <div class="meaning-jp">待つ・待機</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">後</span>
+          <div class="reading">うし（ろ）・ゴ・コウ</div>
+          <div class="meaning-jp">後ろ・のち</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">得</span>
+          <div class="reading">え（る）・トク</div>
+          <div class="meaning-jp">得る・獲得</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">徳</span>
+          <div class="reading">トク</div>
+          <div class="meaning-jp">徳・美徳</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">徒</span>
+          <div class="reading">ト・いたずら</div>
+          <div class="meaning-jp">徒歩・仲間</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">往</span>
+          <div class="reading">い（く）・オウ</div>
+          <div class="meaning-jp">往く・往来</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">街</span>
+          <div class="reading">まち・ガイ</div>
+          <div class="meaning-jp">街・まち</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">従</span>
+          <div class="reading">したが（う）・ジュウ</div>
+          <div class="meaning-jp">従う・従事</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">径</span>
+          <div class="reading">みち・ケイ</div>
+          <div class="meaning-jp">小道・直径</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">徐</span>
+          <div class="reading">おもむろ・ジョ</div>
+          <div class="meaning-jp">ゆっくり</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">御</span>
+          <div class="reading">おん・ゴ・ギョ</div>
+          <div class="meaning-jp">御・制御</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">微</span>
+          <div class="reading">ビ・かすか</div>
+          <div class="meaning-jp">微小・微妙</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">復</span>
+          <div class="reading">もど（る）・フク</div>
+          <div class="meaning-jp">復帰・回復</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">循</span>
+          <div class="reading">ジュン</div>
+          <div class="meaning-jp">循環・巡る</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">彼</span>
+          <div class="reading">かれ・ヒ</div>
+          <div class="meaning-jp">彼・あちら</div>
+        </div>
+
+        <div class="kanji-card">
+          <span class="kanji">征</span>
+          <div class="reading">ゆ（く）・セイ</div>
+          <div class="meaning-jp">征く・遠征</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STROKE ORDER ===== -->
+  <section class="stroke">
+    <div class="container">
+      <h2 class="section-title">彳（ぎょうにんべん）の書き順</h2>
+      <p style="text-align:center; color: var(--muted); margin-bottom: 2rem; font-size: 0.95rem;">
+        三画で構成される「彳」の正しい書き順を確認しましょう
+      </p>
+
+      <div class="stroke-arrows">
+        <div class="arrow-step">
+          <div class="stroke-box" style="width:120px;height:120px;">
+            <svg width="80" height="100" viewBox="0 0 80 100">
+              <!-- Stroke 1: left short diagonal -->
+              <path d="M 30 10 Q 28 30 25 50" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <text x="40" y="95" font-size="12" fill="#c0392b" text-anchor="middle">①</text>
+            </svg>
+          </div>
+          <div class="arrow-label">第一画<br>左上から左下へ<br>短い払い</div>
+        </div>
+
+        <div class="arrow-sep">→</div>
+
+        <div class="arrow-step">
+          <div class="stroke-box" style="width:120px;height:120px;">
+            <svg width="80" height="100" viewBox="0 0 80 100">
+              <path d="M 30 10 Q 28 30 25 50" stroke="#aaa" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M 38 30 Q 36 55 33 75" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <text x="40" y="95" font-size="12" fill="#c0392b" text-anchor="middle">②</text>
+            </svg>
+          </div>
+          <div class="arrow-label">第二画<br>やや右から<br>下へ長く</div>
+        </div>
+
+        <div class="arrow-sep">→</div>
+
+        <div class="arrow-step">
+          <div class="stroke-box" style="width:120px;height:120px;">
+            <svg width="80" height="100" viewBox="0 0 80 100">
+              <path d="M 30 10 Q 28 30 25 50" stroke="#aaa" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M 38 30 Q 36 55 33 75" stroke="#aaa" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M 45 60 Q 43 72 40 85" stroke="#c0392b" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <text x="40" y="95" font-size="12" fill="#c0392b" text-anchor="middle">③</text>
+            </svg>
+          </div>
+          <div class="arrow-label">第三画<br>右から<br>下へ払い</div>
+        </div>
+
+        <div class="arrow-sep">→</div>
+
+        <div class="arrow-step">
+          <div class="stroke-box" style="width:120px;height:120px; border-color: var(--gold);">
+            <span style="font-size:5rem; color: var(--primary); line-height:1;">彳</span>
+          </div>
+          <div class="arrow-label" style="color: var(--accent); font-weight:bold;">完成！</div>
+        </div>
+      </div>
+
+      <p style="text-align:center; margin-top: 2rem; color: var(--muted); font-size:0.9rem;">
+        ポイント：三本の線は右へ向かうにつれ少し下がっていきます。<br>
+        「亻（にんべん）」との違いは画数と形に注意しましょう。
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== TIPS ===== -->
+  <section class="tips">
+    <div class="container">
+      <h2 class="section-title">覚え方・学習のコツ</h2>
+      <div class="tips-list">
+
+        <div class="tip-item">
+          <div class="tip-num">1</div>
+          <div class="tip-text">
+            <h4>「行」の左半分と覚える</h4>
+            <p>「ぎょうにんべん（彳）」は「行」の左半分です。「行く」という漢字から来ていると意識すると、意味も形も一緒に覚えられます。</p>
+          </div>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-num">2</div>
+          <div class="tip-text">
+            <h4>「にんべん（亻）」との区別</h4>
+            <p>「亻（にんべん）」は2画、「彳（ぎょうにんべん）」は3画です。線が三本ある方がぎょうにんべんと覚えましょう。また彳は「道・進む」、亻は「人」を表します。</p>
+          </div>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-num">3</div>
+          <div class="tip-text">
+            <h4>グループで覚える</h4>
+            <p>「待・後・得・徳・徒」など、日常でよく使う漢字をグループにして覚えると効率的です。これらはすべて「道・進む・行動」に関連した意味を持ちます。</p>
+          </div>
+        </div>
+
+        <div class="tip-item">
+          <div class="tip-num">4</div>
+          <div class="tip-text">
+            <h4>文章の中で使って定着させる</h4>
+            <p>「街を歩いて、友人を待つ。後ろを振り返ると、得した気分になった。」のように、ぎょうにんべんの漢字を使った文を自分で作ると記憶に残ります。</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="container">
+      <h2>漢字の部首を深く学ぼう</h2>
+      <p>
+        ぎょうにんべんを知ることで、初めて見た漢字の意味も
+        推測できるようになります。部首学習は漢字習得の近道です。
+      </p>
+      <a class="btn btn-gold" href="#">部首一覧を見る</a>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p><span>彳</span> ぎょうにんべん完全ガイド &nbsp;|&nbsp; 漢字部首学習サイト</p>
+    <p style="margin-top:0.5rem;">© 2026 漢字部首ラボ. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
